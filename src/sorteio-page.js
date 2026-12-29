@@ -1,7 +1,10 @@
 import { launchConfetti } from './confetti.js';
 import { pickWinner } from './draw.js';
 import { playShuffle, playTick, playWin } from './sound.js';
-import { escapeHtml, loadState, saveState } from './storage.js';
+import { escapeHtml, loadState, prizeImageSrc, saveState } from './storage.js';
+import { initTheme } from './theme.js';
+
+initTheme();
 
 const app = document.getElementById('app');
 let state = loadState();
@@ -40,9 +43,17 @@ function logoHtml() {
     : `<div class="stage-logo-fallback">Sorteador de Eventos</div>`;
 }
 
-function controls() {
+function prizeVisual(prize) {
+  return `<img src="${prizeImageSrc(prize)}" alt="">`;
+}
+
+function controls({ discreet = false } = {}) {
   return `
-    <div class="stage-controls">
+    <div class="stage-nav ${discreet ? 'is-discreet' : ''}">
+      <a class="stage-btn" href="/config">Configurações</a>
+      <a class="stage-btn" href="/">Site</a>
+    </div>
+    <div class="stage-controls ${discreet ? 'is-discreet' : ''}">
       <button type="button" class="btn btn-ghost stage-btn" id="soundToggle" aria-pressed="${state.config.soundEnabled ? 'true' : 'false'}">${state.config.soundEnabled ? 'Som ligado' : 'Som desligado'}</button>
       <button type="button" class="fullscreen-btn" id="fullscreenBtn" aria-label="Alternar tela cheia">⛶</button>
     </div>`;
@@ -53,12 +64,20 @@ function bindChrome() {
   document.getElementById('soundToggle')?.addEventListener('click', () => {
     state.config.soundEnabled = !state.config.soundEnabled;
     saveState(state);
-    renderSelection();
+    if (!running) renderSelection();
+    else document.getElementById('soundToggle').textContent = state.config.soundEnabled ? 'Som ligado' : 'Som desligado';
   });
 }
 
+function syncFullscreenClass() {
+  document.body.classList.toggle('is-fullscreen', Boolean(document.fullscreenElement));
+}
+
+document.addEventListener('fullscreenchange', syncFullscreenClass);
+
 function renderSelection() {
   running = false;
+  document.body.classList.remove('is-drawing');
   app.innerHTML = `
     <div class="stage selection-stage" ${stageStyle()}>
       <div class="selection-content">
@@ -75,7 +94,7 @@ function renderSelection() {
                 ${day.prizes.map((prize, prizeIndex) => `
                   <button type="button" class="prize-option" data-select-prize="${dayIndex}:${prizeIndex}">
                     <span class="pill">${escapeHtml(prize.category || 'Geral')}</span>
-                    ${prize.image ? `<img src="${prize.image}" alt="">` : '<div class="prize-image-empty"></div>'}
+                    ${prizeVisual(prize)}
                     <div class="prize-name"><span class="radio"></span>${escapeHtml(prize.name)}</div>
                   </button>`).join('')}
               </div>
@@ -110,13 +129,14 @@ function renderSelection() {
 
 async function runDraw(prize) {
   running = true;
+  document.body.classList.add('is-drawing');
   const names = state.participants.map((person) => person.name);
   app.innerHTML = `
     <div class="stage shuffle-stage" ${stageStyle()}>
       ${logoHtml()}
       <p class="kicker light">Sorteando ${escapeHtml(prize.name)}</p>
       <div class="shuffle-name" id="shuffleName">${escapeHtml(names[0] || 'Preparando...')}</div>
-      ${controls()}
+      ${controls({ discreet: true })}
     </div>`;
   bindChrome();
   const shuffleName = document.getElementById('shuffleName');
@@ -134,7 +154,7 @@ async function runDraw(prize) {
         ${logoHtml()}
         <div class="countdown-number">${n}</div>
         <div class="countdown-meta">${escapeHtml(prize.name)}</div>
-        ${controls()}
+        ${controls({ discreet: true })}
       </div>`;
     bindChrome();
     await wait((Number(state.config.countdownInterval) || 1) * 1000);
@@ -154,12 +174,15 @@ async function runDraw(prize) {
     renderWinner(prize, winner);
   } catch (error) {
     running = false;
+    document.body.classList.remove('is-drawing');
     alert(error.message || 'Não foi possível realizar o sorteio.');
     renderSelection();
   }
 }
 
 function renderWinner(prize, winner) {
+  running = false;
+  document.body.classList.remove('is-drawing');
   playWin(state.config.soundEnabled);
   app.innerHTML = `
     <div class="stage winner-stage" ${stageStyle()}>
@@ -167,7 +190,7 @@ function renderWinner(prize, winner) {
         ${logoHtml()}
         <h1 class="winner-heading">${escapeHtml(state.config.winnerText)}</h1>
         <section class="winner-card">
-          <div class="winner-product">${prize.image ? `<img src="${prize.image}" alt="">` : '<div class="prize-image-empty"></div>'}</div>
+          <div class="winner-product">${prizeVisual(prize)}</div>
           <div class="winner-info">
             <div class="winner-tag">Ganhador(a) · ${escapeHtml(prize.category || 'Geral')}</div>
             <div class="winner-name">${escapeHtml(winner.name)}</div>

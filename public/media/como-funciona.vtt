@@ -1,0 +1,48 @@
+1
+00:00:00,100 --> 00:00:05,647
+Este é o Sorteador de Eventos, um sorteador online para prêmios, brindes e nomes.
+
+2
+00:00:05,597 --> 00:00:07,241
+Abra o aplicativo.
+
+3
+00:00:07,241 --> 00:00:11,888
+Na configuração, você define o título, o logo e as cores do telão.
+
+4
+00:00:11,888 --> 00:00:15,230
+Os prêmios de exemplo já aparecem com ilustração.
+
+5
+00:00:15,230 --> 00:00:19,769
+Você pode editar o nome, a categoria e enviar uma imagem própria.
+
+6
+00:00:19,769 --> 00:00:26,249
+Importe o CSV de participantes ou cole a lista, um nome por linha, com grupo e chave se quiser.
+
+7
+00:00:26,250 --> 00:00:28,070
+Salve e abra o telão.
+
+8
+00:00:28,070 --> 00:00:30,611
+Escolha o prêmio e inicie o sorteio.
+
+9
+00:00:30,611 --> 00:00:37,092
+Os nomes passam na tela, a contagem regressiva segura o suspense e o confete celebra o ganhador.
+
+10
+00:00:37,092 --> 00:00:42,744
+Depois, volte à configuração para ver o histórico de ganhadores e exportar o CSV.
+
+11
+00:00:42,744 --> 00:00:45,326
+Os dados ficam só no seu navegador.
+
+12
+00:00:45,326 --> 00:00:47,173
+Bom sorteio!
+

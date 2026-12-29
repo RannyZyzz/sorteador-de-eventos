@@ -1,5 +1,18 @@
 export const STORAGE_KEY = 'sorteador-de-eventos:v1';
 
+export const DEFAULT_PRIZE_IMAGES = {
+  'Kit de brindes': '/prizes/kit-brindes.svg',
+  'Fone sem fio': '/prizes/fone-sem-fio.svg',
+  'Vale-presente': '/prizes/vale-presente.svg'
+};
+
+export const PRIZE_PLACEHOLDER = '/prizes/placeholder.svg';
+
+export function prizeImageSrc(prize) {
+  if (prize?.image) return prize.image;
+  return DEFAULT_PRIZE_IMAGES[prize?.name] || PRIZE_PLACEHOLDER;
+}
+
 export const SAMPLE_PARTICIPANTS = [
   { key: 'P001', name: 'Ana Ribeiro', company: 'Equipe Azul' },
   { key: 'P002', name: 'Bruno Martins', company: 'Equipe Verde' },
@@ -36,9 +49,9 @@ export function defaultConfig() {
       {
         date: 'Dia do evento',
         prizes: [
-          { name: 'Kit de brindes', category: 'Geral', image: '' },
-          { name: 'Fone sem fio', category: 'Destaque', image: '' },
-          { name: 'Vale-presente', category: 'Geral', image: '' }
+          { name: 'Kit de brindes', category: 'Geral', image: DEFAULT_PRIZE_IMAGES['Kit de brindes'] },
+          { name: 'Fone sem fio', category: 'Destaque', image: DEFAULT_PRIZE_IMAGES['Fone sem fio'] },
+          { name: 'Vale-presente', category: 'Geral', image: DEFAULT_PRIZE_IMAGES['Vale-presente'] }
         ]
       }
     ]
@@ -60,8 +73,15 @@ export function loadState() {
     if (!raw) return defaultState();
     const parsed = JSON.parse(raw);
     const base = defaultState();
+    const days = (parsed.config?.days || base.config.days).map((day) => ({
+      ...day,
+      prizes: (day.prizes || []).map((prize) => ({
+        ...prize,
+        image: prize.image || DEFAULT_PRIZE_IMAGES[prize.name] || ''
+      }))
+    }));
     return {
-      config: { ...base.config, ...(parsed.config || {}), days: parsed.config?.days || base.config.days },
+      config: { ...base.config, ...(parsed.config || {}), days },
       participants: Array.isArray(parsed.participants) ? parsed.participants : base.participants,
       blockedKeys: Array.isArray(parsed.blockedKeys) ? parsed.blockedKeys.map(String) : [],
       history: Array.isArray(parsed.history) ? parsed.history : []

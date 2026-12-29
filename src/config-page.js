@@ -6,9 +6,10 @@ import {
   normalizeParticipants,
   parseCSV,
   parsePastedList,
+  prizeImageSrc,
   saveState
 } from './storage.js';
-import { initTheme, toggleTheme } from './theme.js';
+import { bindThemeSwitcher, initTheme, themeSwitcherHtml } from './theme.js';
 
 initTheme();
 
@@ -53,7 +54,8 @@ function render() {
           <span>Sorteador de Eventos</span>
         </a>
         <div class="top-actions">
-          <button type="button" class="btn btn-ghost" id="themeToggle">Tema</button>
+          ${themeSwitcherHtml()}
+          <a class="btn btn-ghost" href="/#veja-como-funciona">Como usar</a>
           <button type="button" class="btn btn-energy" data-energy-open>⚡ Buy me an energy drink</button>
           <button type="button" class="btn btn-secondary" id="exportConfig">Exportar</button>
           <button type="button" class="btn btn-primary" id="saveTop">Salvar</button>
@@ -96,7 +98,7 @@ function render() {
                 <div class="prizes">
                   ${day.prizes.map((prize, prizeIndex) => `
                     <div class="prize-editor">
-                      <div class="prize-thumb">${prize.image ? `<img src="${prize.image}" alt="">` : '<div class="empty">Sem imagem</div>'}</div>
+                      <div class="prize-thumb"><img src="${prizeImageSrc(prize)}" alt=""></div>
                       <label class="field"><span>Nome do prêmio</span><input data-prize-name="${dayIndex}:${prizeIndex}" value="${escapeHtml(prize.name)}"></label>
                       <label class="field"><span>Categoria</span><input data-prize-category="${dayIndex}:${prizeIndex}" value="${escapeHtml(prize.category || 'Geral')}"></label>
                       <label class="btn btn-ghost">Imagem<input type="file" accept="image/*" data-prize-file="${dayIndex}:${prizeIndex}" hidden></label>
@@ -165,6 +167,7 @@ function render() {
       </footer>
     </div>`;
   bind();
+  bindThemeSwitcher();
   bindEnergyDrink();
 }
 
@@ -181,7 +184,6 @@ function collectForm() {
 }
 
 function bind() {
-  document.getElementById('themeToggle').onclick = () => toggleTheme();
   document.getElementById('save').onclick = saveAll;
   document.getElementById('saveTop').onclick = saveAll;
   document.getElementById('openDraw').onclick = (event) => {
