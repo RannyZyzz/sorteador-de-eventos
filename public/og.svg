@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1464"/>
+      <stop offset="1" stop-color="#5b4bff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <circle cx="980" cy="120" r="160" fill="#ffffff" fill-opacity=".08"/>
+  <circle cx="180" cy="520" r="180" fill="#ffd166" fill-opacity=".16"/>
+  <text x="80" y="250" fill="#ffd166" font-family="Verdana, sans-serif" font-size="28" font-weight="700">SORTEADOR ONLINE</text>
+  <text x="80" y="340" fill="#ffffff" font-family="Verdana, sans-serif" font-size="64" font-weight="700">Sorteador de Eventos</text>
+  <text x="80" y="410" fill="#e8e4ff" font-family="Verdana, sans-serif" font-size="30">Sorteio de prêmios, brindes e nomes</text>
+</svg>

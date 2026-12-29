@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sorteador online de prêmios para eventos | Sorteador de Eventos</title>
+  <meta name="description" content="Sorteador online gratuito para sorteio de prêmios, brindes e nomes em eventos. Configure logo, cores e participantes por CSV, com telão, contagem regressiva e dados só no navegador.">
+  <meta name="keywords" content="sorteador online, sorteio de prêmios para eventos, sorteador de nomes, sorteio de brindes, roleta de sorteio">
+  <link rel="canonical" href="https://sorteador.rannyzyzz.com.br/">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Sorteador de Eventos">
+  <meta property="og:title" content="Sorteador online de prêmios para eventos">
+  <meta property="og:description" content="Sorteador de nomes e brindes com telão, CSV e roleta de sorteio. Os dados ficam só no seu navegador.">
+  <meta property="og:url" content="https://sorteador.rannyzyzz.com.br/">
+  <meta property="og:image" content="https://sorteador.rannyzyzz.com.br/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sorteador online de prêmios para eventos">
+  <meta name="twitter:description" content="Sorteio de prêmios para eventos, igrejas, escolas e empresas. Sem cadastro e sem servidor de dados.">
+  <meta name="twitter:image" content="https://sorteador.rannyzyzz.com.br/og.png">
+  <meta name="theme-color" content="#5b4bff">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Sorteador de Eventos",
+        "url": "https://sorteador.rannyzyzz.com.br/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "pt-BR",
+        "description": "Sorteador online para sorteio de prêmios, brindes e nomes em eventos, com telão e importação de CSV.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "O Sorteador de Eventos é um sorteador online gratuito?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sim. Você abre o app no navegador, configura prêmios e participantes e realiza o sorteio sem cadastro." }
+          },
+          {
+            "@type": "Question",
+            "name": "Consigo fazer sorteio de prêmios para eventos e sorteio de brindes?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sim. Cadastre um ou mais prêmios, escolha o item no telão e revele o ganhador com contagem regressiva." }
+          },
+          {
+            "@type": "Question",
+            "name": "O sorteador de nomes aceita lista colada e CSV?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sim. Importe um CSV ou cole a lista de nomes. Também é possível informar grupo e chave única." }
+          },
+          {
+            "@type": "Question",
+            "name": "Os dados dos participantes vão para algum servidor?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Não. Configuração, participantes e histórico ficam apenas no localStorage do navegador." }
+          },
+          {
+            "@type": "Question",
+            "name": "Tem roleta de sorteio e opção de não repetir ganhador?",
+            "acceptedAnswer": { "@type": "Answer", "text": "O telão anima os nomes, faz a contagem regressiva e pode impedir que a mesma pessoa ganhe de novo." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="landing-body">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <header class="site-header">
+    <a class="brand" href="/">
+      <img src="/favicon.svg" alt="" width="36" height="36">
+      <span>Sorteador de Eventos</span>
+    </a>
+    <nav class="site-nav" aria-label="Principal">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#faq">Perguntas</a>
+      <button type="button" class="btn btn-ghost" id="themeToggle" aria-label="Alternar tema claro e escuro">Tema</button>
+      <button type="button" class="btn btn-energy" data-energy-open>⚡ Buy me an energy drink</button>
+      <a class="btn btn-primary" href="/config">Abrir o app</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero">
+      <p class="kicker">Sorteador online · dados só no navegador</p>
+      <h1>Sorteio de prêmios para eventos, com telão e a sua marca</h1>
+      <p class="lead">O <strong>Sorteador de Eventos</strong> é um sorteador de nomes e uma roleta de sorteio para empresas, igrejas, escolas e festas. Faça sorteio de brindes, configure logo e cores, importe participantes por CSV ou cole a lista. Nada é enviado a um servidor.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary launch" href="/config">Configurar meu sorteio</a>
+        <a class="btn btn-secondary launch" href="/sorteio">Abrir o telão</a>
+      </div>
+    </section>
+
+    <section class="features" aria-labelledby="recursos">
+      <h2 id="recursos">O que você encontra no sorteador</h2>
+      <div class="feature-grid">
+        <article>
+          <h3>Sorteador de nomes</h3>
+          <p>Importe um CSV ou cole a lista. Cada pessoa pode ter nome, grupo e uma chave para o sorteio único.</p>
+        </article>
+        <article>
+          <h3>Sorteio de brindes</h3>
+          <p>Cadastre prêmios, imagens e categorias. No telão, escolha o brinde e revele o ganhador com animação.</p>
+        </article>
+        <article>
+          <h3>Roleta de sorteio</h3>
+          <p>Os nomes passam na tela, a contagem regressiva segura o suspense e o confete celebra o resultado.</p>
+        </article>
+        <article>
+          <h3>Privacidade local</h3>
+          <p>Tudo fica no localStorage. Você pode usar em igreja, escola, empresa ou evento sem criar conta.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="como-funciona" class="steps">
+      <h2>Como fazer o sorteio</h2>
+      <ol>
+        <li>Abra a configuração e defina título, logo, cores e prêmios.</li>
+        <li>Importe o CSV de exemplo ou cole os nomes dos participantes.</li>
+        <li>Abra o telão, escolha o prêmio e inicie a contagem regressiva.</li>
+        <li>Mostre o ganhador, consulte o histórico e exporte o resultado em CSV.</li>
+      </ol>
+    </section>
+
+    <section id="faq" class="faq">
+      <h2>Perguntas frequentes</h2>
+      <details open>
+        <summary>O Sorteador de Eventos é um sorteador online gratuito?</summary>
+        <p>Sim. Você abre o app no navegador, configura prêmios e participantes e realiza o sorteio sem cadastro.</p>
+      </details>
+      <details>
+        <summary>Consigo fazer sorteio de prêmios para eventos e sorteio de brindes?</summary>
+        <p>Sim. Cadastre um ou mais prêmios, escolha o item no telão e revele o ganhador com contagem regressiva.</p>
+      </details>
+      <details>
+        <summary>O sorteador de nomes aceita lista colada e CSV?</summary>
+        <p>Sim. Importe um CSV ou cole a lista de nomes. Também é possível informar grupo e chave única.</p>
+      </details>
+      <details>
+        <summary>Os dados dos participantes vão para algum servidor?</summary>
+        <p>Não. Configuração, participantes e histórico ficam apenas no localStorage do navegador.</p>
+      </details>
+      <details>
+        <summary>Tem roleta de sorteio e opção de não repetir ganhador?</summary>
+        <p>O telão anima os nomes, faz a contagem regressiva e pode impedir que a mesma pessoa ganhe de novo.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sorteador de Eventos · código aberto · dados só no seu navegador</p>
+    <div class="row">
+      <a href="/config">Abrir o app</a>
+      <button type="button" class="btn btn-energy" data-energy-open>⚡ Buy me an energy drink</button>
+    </div>
+  </footer>
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <script type="module" src="/src/landing.js"></script>
+</body>
+</html>

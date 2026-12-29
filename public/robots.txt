@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Allow: /config
+Allow: /sorteio
+
+Sitemap: https://sorteador.rannyzyzz.com.br/sitemap.xml
