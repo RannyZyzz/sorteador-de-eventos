@@ -1,9 +1,6 @@
 import { bindEnergyDrink } from './energy.js';
-import { initTheme, toggleTheme } from './theme.js';
+import { bindThemeSwitcher, initTheme } from './theme.js';
 
 initTheme();
+bindThemeSwitcher();
 bindEnergyDrink();
-document.getElementById('themeToggle')?.addEventListener('click', () => {
-  const theme = toggleTheme();
-  document.getElementById('themeToggle').textContent = theme === 'dark' ? 'Tema claro' : 'Tema escuro';
-});

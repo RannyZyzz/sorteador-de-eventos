@@ -10,13 +10,13 @@ Os dados ficam **somente no navegador** (`localStorage`). Não há backend, cada
 
 ## O que o app faz
 
-- Página inicial com explicação do sorteador e link para o app
+- Página inicial com explicação do sorteador, vídeo “Veja como funciona” e link para o app
 - Tela de configuração (`/config`) com prêmios, logo, cores, CSV e lista colada
 - Telão (`/sorteio`) com escolha do prêmio, animação dos nomes, contagem regressiva, confete e ganhador
 - Opção de não repetir ganhador
 - Histórico de ganhadores com exportação em CSV
 - Sorteio com `crypto.getRandomValues`
-- Tema claro e escuro
+- Tema claro, escuro ou sistema
 - Tela cheia e som opcional
 
 ![Configuração](docs/images/config-desktop.png)

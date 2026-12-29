@@ -21,6 +21,7 @@
   <meta name="twitter:image" content="https://sorteador.rannyzyzz.com.br/og.png">
   <meta name="theme-color" content="#5b4bff">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/theme-init.js"></script>
   <link rel="stylesheet" href="/src/styles.css">
   <script type="application/ld+json">
   {
@@ -35,6 +36,17 @@
         "inLanguage": "pt-BR",
         "description": "Sorteador online para sorteio de prêmios, brindes e nomes em eventos, com telão e importação de CSV.",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+      },
+      {
+        "@type": "VideoObject",
+        "name": "Veja como funciona o Sorteador de Eventos",
+        "description": "Demonstração da configuração de prêmios, importação de participantes e do sorteio no telão.",
+        "thumbnailUrl": "https://sorteador.rannyzyzz.com.br/media/como-funciona-poster.jpg",
+        "contentUrl": "https://sorteador.rannyzyzz.com.br/media/como-funciona.mp4",
+        "embedUrl": "https://sorteador.rannyzyzz.com.br/#veja-como-funciona",
+        "uploadDate": "2026-12-29",
+        "duration": "PT48S",
+        "inLanguage": "pt-BR"
       },
       {
         "@type": "FAQPage",
@@ -80,7 +92,11 @@
     <nav class="site-nav" aria-label="Principal">
       <a href="#como-funciona">Como funciona</a>
       <a href="#faq">Perguntas</a>
-      <button type="button" class="btn btn-ghost" id="themeToggle" aria-label="Alternar tema claro e escuro">Tema</button>
+      <div class="theme-switch" role="group" aria-label="Tema">
+        <button type="button" class="theme-option" data-theme-option="light" aria-pressed="false">Claro</button>
+        <button type="button" class="theme-option" data-theme-option="dark" aria-pressed="false">Escuro</button>
+        <button type="button" class="theme-option is-active" data-theme-option="system" aria-pressed="true">Sistema</button>
+      </div>
       <button type="button" class="btn btn-energy" data-energy-open>⚡ Buy me an energy drink</button>
       <a class="btn btn-primary" href="/config">Abrir o app</a>
     </nav>
@@ -116,6 +132,19 @@
           <h3>Privacidade local</h3>
           <p>Tudo fica no localStorage. Você pode usar em igreja, escola, empresa ou evento sem criar conta.</p>
         </article>
+      </div>
+    </section>
+
+    <section id="veja-como-funciona" class="video-section">
+      <h2>Veja como funciona</h2>
+      <p class="lead">Um passeio rápido pela configuração, pelo telão e pelo histórico de ganhadores.</p>
+      <div class="video-frame">
+        <video controls playsinline preload="metadata" poster="/media/como-funciona-poster.jpg" width="1920" height="1080">
+          <source src="/media/como-funciona.webm" type="video/webm">
+          <source src="/media/como-funciona.mp4" type="video/mp4">
+          <track kind="captions" src="/media/como-funciona.vtt" srclang="pt-BR" label="Português" default>
+          Seu navegador não reproduz o vídeo. <a href="/media/como-funciona.mp4">Baixar o MP4</a>.
+        </video>
       </div>
     </section>
 

@@ -44,6 +44,9 @@ test('landing page is indexable and explains the sorteador', async ({ page }) =>
   const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
   expect(jsonLd).toContain('WebApplication');
   expect(jsonLd).toContain('FAQPage');
+  expect(jsonLd).toContain('VideoObject');
+  await expect(page.locator('#veja-como-funciona video')).toHaveAttribute('playsinline', '');
+  await expect(page.locator('#veja-como-funciona video')).not.toHaveAttribute('autoplay', '');
 });
 
 test('energy drink modal opens on landing and config, never on the draw screen', async ({ page }) => {
@@ -90,6 +93,46 @@ test('draw screen selects a prize, counts down and shows a winner', async ({ pag
   await expect(page.locator('.winner-prize')).toHaveText('Kit escolar');
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('sorteador-de-eventos:v1')));
   expect(stored.history).toHaveLength(1);
+});
+
+test('default prize cards show illustrations instead of an empty image area', async ({ page }) => {
+  await page.goto('/sorteio');
+  const images = page.locator('.prize-option img');
+  await expect(images).toHaveCount(3);
+  await expect(images.nth(0)).toHaveAttribute('src', /kit-brindes\.svg/);
+  await expect(images.nth(1)).toHaveAttribute('src', /fone-sem-fio\.svg/);
+  await expect(images.nth(2)).toHaveAttribute('src', /vale-presente\.svg/);
+  await expect(page.locator('.prize-image-empty')).toHaveCount(0);
+});
+
+test('prize without image uses the gift placeholder', async ({ page }) => {
+  await seed(page);
+  await page.goto('/sorteio');
+  await expect(page.locator('.prize-option img')).toHaveAttribute('src', /placeholder\.svg/);
+});
+
+test('draw screen offers discreet links back to config and home', async ({ page }) => {
+  await seed(page);
+  await page.goto('/sorteio');
+  await expect(page.getByRole('link', { name: 'Configurações' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Site' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Buy me an energy drink/i })).toHaveCount(0);
+  await page.getByRole('link', { name: 'Configurações' }).click();
+  await expect(page).toHaveURL(/\/config$/);
+});
+
+test('theme switcher offers light, dark and system and persists the choice', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('button', { name: 'Claro' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Escuro' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Sistema' })).toBeVisible();
+  await page.getByRole('button', { name: 'Escuro' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  expect(await page.evaluate(() => localStorage.getItem('sorteador-de-eventos:theme'))).toBe('dark');
+  await page.goto('/config');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.getByRole('button', { name: 'Sistema' }).click();
+  expect(await page.evaluate(() => localStorage.getItem('sorteador-de-eventos:theme'))).toBe('system');
 });
 
 test('unique draw does not repeat a winner', async ({ page }) => {
